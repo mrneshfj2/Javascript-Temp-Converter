@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Live Temperature Converter</title>
+
+    <style>
+      html {
+        font-family: "Sora";
+      }
+      body {
+        width: 100vw;
+        min-height: 100vh;
+        background: radial-gradient(circle 500px at bottom, #580fbe, #00d4ff);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .container {
+        max-width: 1200px;
+        width: 100%;
+        height: 600px;
+        background-color: rgba(255, 255, 255, 0.88);
+        border-radius: 20px;
+        box-shadow: 1px 1px 100px rgba(0, 0, 0, 0.263);
+        text-align: center;
+        border: 2px solid #00d4ff;
+      }
+      .box {
+        margin-top: 50px;
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .box > h2 {
+        font-size: 28px;
+      }
+      .box > .output_window {
+        width: 250px;
+        height: 50px;
+        background-color: #67666686;
+        border-radius: 20px;
+        margin-bottom: 10px;
+        border: 2px solid #00d4ff;
+      }
+      .box > .output_window > p {
+        color: #ffffff;
+      }
+      select {
+        width: 250px;
+        height: 50px;
+        border-radius: 20px;
+        text-align: center;
+        font-size: 20px;
+      }
+      form {
+        display: flex;
+        flex-direction: column;
+        margin-top: 20px;
+      }
+      form > input {
+        width: 250px;
+        height: 40px;
+        border-radius: 20px;
+        text-align: center;
+        font-size: 20px;
+        border: 2px solid #00d4ff;
+        outline: none;
+        margin-top: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="box">
+        <h2>Live Temperature Converter</h2>
+        <div class="output_window">
+          <p id="output">0</p>
+        </div>
+        <div class="selection">
+          <select name="Temperature_type_in" id="temp_type_in">
+            <option value="degrees">Celsius - ℃</option>
+            <option value="fahrenheit">Fahrenheit - ℉</option>
+            <option value="kelvin">Kelvin - K</option>
+          </select>
+          <p>To</p>
+          <select name="Temperature_type_out" id="temp_type_out">
+            <option value="degrees">Celsius - ℃</option>
+            <option value="fahrenheit">Fahrenheit - ℉</option>
+            <option value="kelvin">Kelvin - K</option>
+          </select>
+        </div>
+
+        <form>
+          <label for="text_input">Temperature Here: </label>
+          <input type="number" id="text_input" />
+        </form>
+      </div>
+    </div>
+    <script>
+      let output = document.getElementById("output");
+      let input = document.getElementById("text_input");
+      let selection_in = document.getElementById("temp_type_in");
+      let selection_out = document.getElementById("temp_type_out");
+
+      function Convert_Cel(Given_val) {
+        let val = Number(Given_val);
+
+        let result = 0;
+        switch (selection_in.value) {
+          case "degrees":
+            switch (selection_out.value) {
+              case "degrees":
+                result = val;
+                break;
+
+              case "fahrenheit":
+                result = (val * 9) / 5 + 32;
+                break;
+
+              case "kelvin":
+                result = val + 273.15;
+                break;
+            }
+            break;
+          case "fahrenheit":
+            switch (selection_out.value) {
+              case "degrees":
+                result = ((val - 32) * 5) / 9;
+                break;
+
+              case "fahrenheit":
+                result = val;
+                break;
+
+              case "kelvin":
+                result = ((val - 32) * 5) / 9 + 273.15;
+                break;
+            }
+            break;
+          case "kelvin":
+            switch (selection_out.value) {
+              case "degrees":
+                result = val - 273.15;
+                break;
+
+              case "fahrenheit":
+                result = (val - 273.15) * (5 / 9) + 32;
+                break;
+
+              case "kelvin":
+                result = val;
+                break;
+            }
+            break;
+        }
+        return result.toFixed(2);
+      }
+
+      selection_in.addEventListener("input", (event) => {
+        output.innerText = Convert_Cel(input.value);
+      });
+
+      selection_out.addEventListener("input", (event) => {
+        output.innerText = Convert_Cel(input.value);
+      });
+
+      input.addEventListener("input", (event) => {
+        output.innerText = Convert_Cel(event.target.value);
+      });
+    </script>
+  </body>
+</html>
